@@ -24,6 +24,8 @@ UE 接入采用**“编辑器采集一次 + 离线无引擎处理”**的架构�
 
 ## 二、完整接入步骤
 
+![UE 接入 5 步端到端流程](/assets/ue-integration-flow.png)
+
 ### 步骤 1：挂载编辑器插件
 
 将仓库中的 `ue/VerySL/` 目录放置到目标 UE 工程的 `Plugins/` 下，使用 Unreal Build Tool 编译 Editor 目标。
@@ -153,6 +155,8 @@ python3 ue/VerySL/tools/scripts/check_event_graph.py build/reference.json build/
 - **声明式 Codec**：按 `.vsl` 编写的 `CodecSchema` / `CodecField` 与 `When` 版本守卫（`MinUE5`、`CustomVer` / `HasCustomVer`）解码原生尾字节；新增字段组合只需补充 Schema，不必修改 C++ 解析器。
 - **外部载荷索引**：配合 `@` 语法与 `PayloadIndex`（按 `SavedHash` 缓存），把逻辑 ID 映射为当前包内真实 `offset` / `length`，避免把脆性偏移写进文本。
 
+![UE 包容器、双代 TaggedProperty 与声明式 Codec 架构](/assets/ue-codec-compat.png)
+
 ```vsl
 package /plugin/readers
 
@@ -175,6 +179,8 @@ ItemTail : CodecSchema {
 - **随机默认值检测**：`--stable` 通过两次独立进程导出对比，将发生变化的默认字段标记为 `Unstable = true`，离线补值阶段自动跳过。
 - **三层叠加**：`bootstrap`、`defaults`、`graph`、`scan`、`export` 均支持 **基础 → 分支（`--fork-bootstrap`）→ 项目（`--override-bootstrap`）**，后层按对象/字段/下标覆写，同层同键直接报错。
 - **CDO 与领域表**：完整保留 `Defaults`（含组件子对象）、`StructDefaults`、`MaterialPins`、`MaterialAttributes`、`PanelSlots`、`Redirects` 与实测持久化偏移 `NativeLayouts`（不使用 C++ 内存偏移）。
+
+![Bootstrap 分片校验与三层覆写机制](/assets/ue-bootstrap-layers.png)
 
 ### 4. 3 级基线差量回写与原子落盘
 
