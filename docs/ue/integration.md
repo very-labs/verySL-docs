@@ -130,6 +130,8 @@ python3 ue/VerySL/tools/scripts/check_event_graph.py build/reference.json build/
 
 离线改写完成后，工具会写入自定义版本元数据（`FVerySLObjectVersion`）与 `DirtyManifest`；编辑器启动或执行 `VerySLDirtySync` 时会自动识别脏包并补齐最后一步重建。
 
+![离线编辑与 UE 编辑器 VerySLDirtySync 增量闭环](/assets/ue-dirty-sync-loop.png)
+
 ---
 
 ## 三、核心原理与机制

@@ -81,10 +81,24 @@ verySL 在所有可扩展子系统上复用了同一套**“从弱到强、后�
 
 ---
 
-## 四、扩展边界与验证门禁
+## 四、规则管线（R1–R4）与 Provenance 溯源
+
+扩展规则不只是“宏替换”。verySL 通过四阶段降维管线把高层声明转成确定性 IR，同时全程保留源码位置（`Span`）与规则来源（`RuleId`）：
+
+![规则管线 R1–R4 与 Provenance 溯源](/assets/ext-rule-pipeline.png)
+
+- **R1 Normalize**：规范化引用、合并 `#[...]` 元信息组、折叠默认值，得到规范 AST；
+- **R2 Expand**：展开宏/节点规则、执行 `CodecSchema` 版本守卫、实例化模板；
+- **R3 Validate**：执行类型与引脚检查、跨字段/跨对象不变量（`FieldOrder` / `RequiredWhen` / `Cardinality`）与悬空引用检测；
+- **R4 Lower / Emit**：产出 lowered IR、`.vslb` 二进制包或列式 AoS/SoA 烘焙数据，并挂载完整 Provenance 映射，确保 LSP 与 CLI 诊断能精准指回作者原始 `.vsl` 行号。
+
+## 五、扩展边界与验证门禁
 
 1. **私有索引隔离**：`UeAssetExtension` 将 `profiles/built-in/bootstrap/` 隔离在私有索引中，防止 UE 内部类型污染宿主业务 Profile。
-2. **卫生门禁（Hygiene Gate）**：所有投影器产出标准 L0 `vsl::Model`，经 `vsl::text::print_model()` 输出并检查打印幂等性与零内部记账键泄漏。
+2. **卫生门禁（Hygiene Gate）**：所有投影器产出标准 L0 `vsl::Model`，必须通过四道门禁后才允许输出或回写：
+
+![模型卫生与安全门禁](/assets/ext-hygiene-gate.png)
+
 3. **可选编译**：通过 `-DVSL_BUILD_EXTENSIONS=OFF` 可彻底剥离全部扩展；`vsl-ue` 仅作为开发者扩展工具构建，不进入核心库安装列表。
 
 更多实操步骤见 [UE 接入完整指南](/ue/integration)。

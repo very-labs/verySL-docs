@@ -60,7 +60,8 @@ export default defineConfig({
         items: [
           { text: '规范与 API 索引', link: '/resources/spec-index' },
           { text: '知乎长文归档', link: '/resources/zhihu-intro' },
-          { text: '演示稿（Marp）', link: '/resources/slides' }
+          { text: '总览演示稿（Marp）', link: '/resources/slides' },
+          { text: 'UE 与扩展机制演示稿（Marp）', link: '/resources/ue-extensions-slides' }
         ]
       }
     ],
