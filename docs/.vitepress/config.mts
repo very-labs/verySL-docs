@@ -14,7 +14,7 @@ export default defineConfig({
     nav: [
       { text: '入门', link: '/guide/getting-started' },
       { text: '场景', link: '/scenarios/config-overlay' },
-      { text: 'UE 实战', link: '/ue/overview' },
+      { text: 'UE 实战', link: '/ue/integration' },
       { text: '运行时', link: '/runtime/sync' },
       { text: '资源', link: '/resources/spec-index' }
     ],
@@ -41,6 +41,7 @@ export default defineConfig({
       {
         text: 'UE 离线资产专题',
         items: [
+          { text: 'UE 接入完整指南', link: '/ue/integration' },
           { text: '6 大资产形态统一表达', link: '/ue/overview' },
           { text: '离线依赖与蓝图分析', link: '/ue/offline-analysis' },
           { text: '3 级基线差量回写', link: '/ue/delta-writeback' }
