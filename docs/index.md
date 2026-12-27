@@ -4,33 +4,33 @@ layout: home
 hero:
   name: verySL
   text: very Structured Language
-  tagline: 极简、自描述、强类型的通用结构描述语言与 C11 / C++20 嵌入式内核
+  tagline: A minimalist, self-describing, strongly typed structural description language with an embedded C11 / C++20 kernel
   actions:
     - theme: brand
-      text: 快速入门
+      text: Get Started
       link: /guide/getting-started
     - theme: alt
-      text: 六大场景图解
+      text: Scenarios
       link: /scenarios/config-overlay
     - theme: alt
-      text: GitHub 仓库
+      text: GitHub
       link: https://github.com/very-labs/verySL
 
 features:
-  - title: 零领域关键字
-    details: 核心层 L0–L5 不耦合任何引擎或行业概念，通过 Schema、Profile 和 Rules 扩展任意领域。
-  - title: 一等关系与两种执行体
-    details: 内置 <-、->、<-> 关系符号，以及 => { ... } 命名图与 => [ ... ] 顺序流两种执行体。
-  - title: 分组元信息严格分层
-    details: "#[...] 唯一入口，独立声明 !Name / !0 不进入数据树、不占 #N 索引，禁止嵌套。"
-  - title: 一源多端交付
-    details: 同一份 .vsl 源码同步产出 .vslb 二进制包、JSON Schema 2020-12、vsl_bind 内存布局、LSP 与增量同步。
-  - title: UE 离线分析与安全改写
-    details: 6 大资产形态统一表达、vsl-ue 跨包蓝图静态分析与 3 级基线差量回写（仅反映公开文档思路）。
-  - title: 双同步模型
-    details: 全量/增量状态同步用 vsl::live，对话流/大列表等部分驻留用 vsl::window，通过 StateWatermark 对齐。
+  - title: Zero Domain Keywords
+    details: Core L0–L5 knows nothing about engines or industries. Supply domain semantics as data via Schema, Profile, and Loom rules.
+  - title: First-Class Relations & Bodies
+    details: Built-in <-, ->, <-> relations plus named bodies => { ... } and sequential bodies => [ ... ].
+  - title: Grouped Metadata Outside Data
+    details: "#[...] is the single meta entry; !Name and !0 declarations never enter the data tree or #N indices, with no meta on meta."
+  - title: Single Source, Multi-Target
+    details: Author once in .vsl and deliver .vslb binary packs, JSON Schema 2020-12, vsl_bind memory sync, LSP, and live deltas.
+  - title: UE Offline Analysis & Safe Patching
+    details: 6 canonical asset forms, headless Blueprint analysis via vsl-ue, and 3-level baseline delta writeback (public docs ideas only).
+  - title: Dual Sync Models
+    details: Use vsl::live for state deltas and vsl::window for cursor-based streams, aligned via StateWatermark.
 ---
 
-## 分层架构总览
+## Layered Architecture
 
-![verySL 分层架构总览](/assets/architecture.png)
+![verySL Layered Architecture (v0.9.0)](/assets/architecture.png)

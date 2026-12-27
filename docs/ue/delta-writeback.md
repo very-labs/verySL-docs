@@ -1,19 +1,13 @@
-# 3 级基线差量回写
+# 3-Level Baseline Delta Writeback
 
-verySL **绝不从 `.vsl` 文本从零拼装 `.uasset`**。始终以原始 `.uasset` 为基线，通过 Merkle Diff / `SparseOver` 锁定脏 Export，其余未改动 Export 逐字节原样保留。
+verySL **never rebuilds a `.uasset` from scratch**. It always patches against the original binary baseline, using Merkle diff / `SparseOver` to pinpoint dirty Exports while copying unchanged Exports byte-for-byte.
 
-![UE 3 级基线差量回写](/assets/ue-delta-writeback.png)
+![UE Baseline Delta Writeback (3 Safety Levels)](/assets/ue-delta-writeback.png)
 
-## 写回分级
-
-| 级别 | 触发条件 | 机制 |
+| Level | Trigger | Mechanism |
 |---|---|---|
-| **Level 1：原地 POD 补丁** | 仅修改固定宽度标量/Struct `TaggedProperty` | 按 `value_offset` 原地覆写，零结构变动 |
-| **Level 2：`TaggedProperty` 段重编码** | 变长字符串/数组或增删属性 | 仅重编码脏属性段，原样拼接 `remaining_tail` |
-| **Level 3：`CodecTail` 逆编码** | DataTable 行、Curve 关键帧、MI 参数、树/图编辑 | 走声明式 `CodecRegistry` 逆编码并重算 `ExportMap` 偏移表 |
+| **Level 1: In-Place POD Patch** | Fixed-size scalar / struct `TaggedProperty` | Overwrite bytes at `value_offset` with zero layout shift |
+| **Level 2: `TaggedProperty` Re-encode** | Variable strings, arrays, added/removed props | Re-encode dirty prop section, copy `remaining_tail` verbatim |
+| **Level 3: `CodecTail` Inverse Encode** | DataTable rows, Curve keys, MI params, graph edits | Inverse encode via `CodecRegistry` and update `ExportMap` offsets |
 
-## 原子落盘管线
-
-落盘遵循 **sidecar 临时文件 → 备份原文件 → 原子替换**，并通过 `VerySLDirtySync` 无缝衔接编辑器增量刷新。
-
-![UE 离线安全改写管线与目录分层](/assets/ue-atomic-pipeline.png)
+![UE Offline Safe Rewrite Pipeline](/assets/ue-atomic-pipeline.png)

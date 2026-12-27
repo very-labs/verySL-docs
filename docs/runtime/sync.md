@@ -1,9 +1,9 @@
-# 双同步模型：`vsl::live` 与 `vsl::window`
+# Dual Sync Models: `vsl::live` & `vsl::window`
 
-verySL 将两类同步语义刻意分开，避免揉成一套含糊的协议：
+verySL separates two distinct sync semantics instead of forcing them into one ambiguous protocol:
 
-- **状态同步（`vsl::live`）**：面向配置、场景对象、快照等“关心当前最新状态”的场景。共享 Schema 后仅传变化字段（`ChangeMask` / 自适应精简帧），并通过纯策略层 `SyncPolicy`（`CoalesceMode` / `CommitMode` / `FallbackMode` / `OrderMode` / `PrefetchMode` / `VerifyMode`）与 `StateWatermark { epoch, revision }` 管理因果一致性。
-- **窗口化部分同步（`vsl::window`）**：面向对话流、消息列表等“按游标分页、不要求全量历史”的场景。支持 `latest` / `before` / `after` / `around` / `seek`、`append_text`、`TextReference` 分块流式拉取与客户端预算上限（`Timeline::erase` 刻意保留已删除 ID 索引以防旧 ID 复用）。
-- **零依赖桥接**：[`policy_bridge.hpp`](https://github.com/very-labs/verySL/blob/main/src/window/include/vsl/window/policy_bridge.hpp) 把 `Subscription`、`Page`、`Cursor` 映射到 `vsl::live::StateWatermark`。
+- **State sync (`vsl::live`)**: for configs, scenes, and snapshots where endpoints care about the latest state. Shares a Schema, sends compact bitmap deltas (`ChangeMask`), and layers `SyncPolicy` (`CoalesceMode`, `CommitMode`, `FallbackMode`, `OrderMode`, `PrefetchMode`, `VerifyMode`) plus `StateWatermark { epoch, revision }`.
+- **Windowed partial sync (`vsl::window`)**: for chat streams and large ordered lists. Supports `latest` / `before` / `after` / `around` / `seek`, `append_text`, chunked `TextReference` streaming, and memory/count budgets (`Timeline::erase` keeps retired IDs to prevent reuse).
+- **Zero-dependency bridge**: [`policy_bridge.hpp`](https://github.com/very-labs/verySL/blob/main/src/window/include/vsl/window/policy_bridge.hpp) maps `Subscription`, `Page`, and `Cursor` to `vsl::live::StateWatermark`.
 
-![vsl::live 状态同步与 vsl::window 窗口化部分同步](/assets/sync-modes.png)
+![verySL Sync: Live State vs Windowed Stream](/assets/sync-modes.png)

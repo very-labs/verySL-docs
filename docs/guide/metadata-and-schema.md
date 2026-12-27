@@ -1,6 +1,6 @@
-# 元信息与约束
+# Metadata & Constraints
 
-## `#[...]`：唯一入口，严格分层
+## `#[...]`: Single Entry, Strictly Layered
 
 ```vsl
 #[!Health, Unit{ symbol = "HP" }]
@@ -13,17 +13,17 @@ Health : Int = 100
 !0 = [Range{ min = 0, max = 999 }]
 ```
 
-核心约束由 Parser 与语义层直接保证：
+Core guarantees enforced by the parser and semantic checker:
 
-- **独立于对象树**：`!Health`、`!0` 属于顶层元信息声明，不进入普通对象树、不占用 `#N` 列表下标。
-- **共享复用不复制**：序列化与打印保留引用关系，不在每个使用点展开副本。
-- **禁止嵌套**：元信息载荷内部是纯数据，不允许再挂载元信息。
-- **作用域清晰**：`!0` 仅当前文档有效；命名声明可跨同包分片解析，跨包使用 `#[!/pkg/name]`。
+- **Outside the data tree**: `!Health` and `!0` are top-level declarations that never enter normal object trees or occupy `#N` list indices.
+- **Shared by reference**: Printing and serialization preserve references rather than duplicating payloads at every use site.
+- **No meta on meta**: Metadata payloads are pure data—nested decorators are rejected.
+- **Clear scoping**: `!0` is document-local; named declarations resolve across package shards or via `#[!/pkg/name]`.
 
-![分组元信息同时驱动 UI、JSON Schema 与校验](/assets/scenario-meta-schema.png)
+![Grouped Metadata & Single-Source Validation](/assets/scenario-meta-schema.png)
 
-## 一条约束，同时驱动界面与报错
+## One Constraint Drives UI & Diagnostics
 
-数据树里始终只有干净的业务字段（如 `{ Health = 100 }`），但同一份源文件可同时生成编辑器检视器滑块、导出 JSON Schema 2020-12，并在越界时拒绝提交。
+The data tree only sees `{ Health = 100 }`, while the same source drives an editor slider, JSON Schema 2020-12 export, and range rejection when out of bounds.
 
-![一条约束同时驱动检视器滑块与越界校验](/assets/anim-meta-inspector.webp)
+![Grouped Meta Drives UI, Schema & Checks](/assets/anim-meta-inspector.webp)

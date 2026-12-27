@@ -1,13 +1,13 @@
-# 强类型节点图与顺序执行流
+# Typed Node Graph & Sequential Flow
 
-纯文本本身就是一个有序、强类型的数据流图。在顺序体 `=> [ ... ]` 中，每个节点按顺序编号为 `#0`、`#1`、`#2`，可直接被 `.#N` 精准引用，编译降维到 IR 时保留完整来源映射。
+Plain `.vsl` text directly encodes an ordered, strongly typed dataflow graph. Inside a sequential body `=> [ ... ]`, statements are addressed positionally as `#0`, `#1`, `#2` and lowered with full Thread provenance.
 
-![强类型节点图与顺序执行体对照](/assets/scenario-node-graph.png)
+![Scenario 3: Typed Node Graph & Sequential Body](/assets/scenario-node-graph.png)
 
-## 逐步求值过程
+## Step-by-Step Evaluation
 
-当输入 `Agility = 15, Base = 25` 时，`#0 Add` 求得 `40`，`#1 Multiply(40, 2)` 求得 `80`，最终 `#2 <- #1` 返回 `80`。
+Given `Agility = 15, Base = 25`, `#0 Add` produces `40`, `#1 Multiply(40, 2)` produces `80`, and `#2 <- #1` returns `80`.
 
-![顺序体逐行求值与节点图数据流](/assets/anim-dataflow.webp)
+![Plain Text IS a Typed Dataflow Graph](/assets/anim-dataflow.webp)
 
-对应仓库真实示例：[`examples/02-graph.vsl`](https://github.com/very-labs/verySL/blob/main/examples/02-graph.vsl)。
+Source example: [`examples/02-graph.vsl`](https://github.com/very-labs/verySL/blob/main/examples/02-graph.vsl).
