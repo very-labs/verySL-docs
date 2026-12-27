@@ -292,7 +292,17 @@ Add {
 - 放在**配置 Profile** 里，它就是一份普通的数据对象；
 - 放在**节点图 Profile** 里，`Add` 可以被抽象解释成一个 **Node**，`A`、`B` 被解释成输入 **Pin**，`Result` 被解释成输出 **Pin**。输入输出方向、一个 Pin 是否允许多条连接、是否允许隐式类型转换，全由 Profile、Schema 和 Host 决定，而不是焊死在 Parser 里。
 
-在这个抽象之上，verySL 的 **规则与展开引擎（Rule Pipeline）** 还可以进一步把高层 Node 展开成更底层的节点图或目标 IR（同时保留来源 Provenance 与循环保护）。
+在具体实现上，`vsl_profile` 已经提供了一个**可选开启的端口图契约**（[`<vsl/profile/pins.hpp>`](https://github.com/very-labs/verySL/blob/main/src/profile/include/vsl/profile/pins.hpp)，不改变普通 `analyze`、中立图、规则、C ABI 或二进制格式）：
+
+- **显式声明，不靠名字猜**：调用方通过 `PinDef` 显式给出 `domain`、`role`、传输语义（`PinUpdate`：`Once` / `Observe` / `Delta` / `Event` / `Sample`）、`readable` / `writable`、`nullable` 以及连接上限 `limit`（`0` 允许扇出，接收端通常设为 `1`），并通过 `PinRule` 明确允许配对的端口角色；
+- **双向端点强校验**：`pin_syntax(model, entry)` 会保留引用和可选回调块（字面量输入与纯回调块的 `targets` 为空，由领域决定是否拒绝）；调用 `PinGraph::connect` 时按连接符严格校验方向与能力：
+  - `<-`（`In`）：检查右端可读 → 左端可写；
+  - `->`（`Out`）：检查左端可读 → 右端可写；
+  - `<->`（`InOut`）：要求两端同时可读可写、可空性完全一致且为单次值语义（`Once`）；
+  - **不做隐式类型或领域转换**，校验失败不消耗连接计数，并返回包含**双端源码 Span** 的 `PinIssue`（覆盖 `Unknown` / `Operator` / `Domain` / `Direction` / `Access` / `Pair` / `Type` / `Nullability` / `Update` / `Limit`）；
+- **职责边界清晰**：`PinGraph` 不负责调度、生命周期或权限授权，也不自动调用函数或挂监听器——环是否合法（例如事件循环 vs 求值循环）由所属领域自己决定。
+
+在这个抽象之上，verySL 的 **Loom（织机）** 还可以进一步把高层 Node 展开成更底层的节点图或目标 IR，同时全程保留回到源码的 **Thread（引线）** 与循环保护。
 
 举个更有挑战性的例子——游戏引擎里通常最难静态表达的 **蓝图 `EventGraph`**。它和一般纯数据节点（如 `Add`）有一个很重要的区别：
 
