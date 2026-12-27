@@ -54,11 +54,11 @@
 
 ---
 
-## 规则管线（R1–R4）与 Provenance 溯源
+## 织机（Ariadne's Loom）与引线溯源
 
-![规则管线 R1–R4 与 Provenance 溯源](/assets/ext-rule-pipeline.png)
+![Ariadne's Loom 声明式降维与引线溯源](/assets/ext-rule-pipeline.png)
 
-> 每一条降维或展开后的节点都保留原始 `Span` 与 `RuleId`，LSP / CLI 报错始终精准指回作者 `.vsl` 行号。
+> 把高层声明编织成确定性 IR，并留下一根 **Ariadne's Thread**（原始 `Span` 与 `RuleId`），让报错始终能沿线回到作者 `.vsl` 行号。
 
 ---
 
