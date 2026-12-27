@@ -14,7 +14,7 @@ verySL 核心层 `L0–L5`（Parser、Model、Wire、Sema、Rules、Compose）�
 |---|---|---|
 | **Profile 与私有类型索引** | 承载领域类型与约定，隔离命名空间 | `ue_base.vsl`、`ue_reflection.vsl`、`ue_codec.vsl`（独立存放在 `UeAssetExtension::bootstrap_profile()`） |
 | **统一 `MountRec` 装饰器** | `#[...]` 唯一入口，严格位于数据树外且禁止嵌套 | `#[UeMeta]`（GUID / 坐标 / 类路径）、`#[UeSlot]`（UI/BT/Attach 槽位）、`#[UeResidual]`（无损尾字节） |
-| **Schema 与声明式规则** | 校验、版本守卫与织机（Ariadne's Loom）降维并保留引线溯源 | `CodecSchema`（带 `When` 条件）与 `GraphNodeRegistry`（K2 节点规则） |
+| **Schema 与声明式规则** | 校验、版本守卫与 **Loom（织机）**降维并保留引线溯源 | `CodecSchema`（带 `When` 条件）与 `GraphNodeRegistry`（K2 节点规则） |
 | **`DataRefExtensionRegistry`** | 将 `@locator(params)#algo:hex` 存为独立 `DataRefRec` | `PayloadIndex`（按 `SavedHash` 将逻辑 ID 解析为当前包内 `offset` / `length`） |
 | **`Model` Diff 与 `RelationIndex`** | Merkle Diff、`sparse-over`、正/反查、闭包与环检测 | `BaselineDeltaWriter`（3 级差量回写）与 `AssetIndex` / `AssetGraph`（跨包依赖查询） |
 
@@ -81,11 +81,11 @@ verySL 在所有可扩展子系统上复用了同一套**“从弱到强、后�
 
 ---
 
-## 四、织机（Ariadne's Loom）与引线溯源
+## 四、Loom（织机）与引线溯源
 
-扩展规则不只是“宏替换”。借希腊神话的意象，可以把这一层叫作 **Ariadne's Loom（阿里阿德涅之织机）**——它把高层声明编织成确定性 IR，同时留着一根 **Ariadne's Thread（引线 / Provenance）**，让产物随时能沿线回到最初的 `.vsl` 源码位置：
+扩展规则不只是“宏替换”。**Loom（织机）**把高层声明编织成确定性 IR，同时留下一根 **Thread（引线 / Provenance）**，让产物随时能沿线回到最初的 `.vsl` 源码位置：
 
-![Ariadne's Loom 声明式降维与引线溯源](/assets/ext-rule-pipeline.png)
+![Loom 声明式降维与引线溯源](/assets/ext-rule-pipeline.png)
 
 - **整理（Normalize）**：规范化引用、合并 `#[...]` 元信息组、折叠默认值，得到规范 AST；
 - **展开（Expand）**：展开宏/节点规则、执行 `CodecSchema` 版本守卫、实例化模板；

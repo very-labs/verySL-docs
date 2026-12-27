@@ -570,7 +570,7 @@ verySL 在具体的语法表达与工程实现上，借鉴了以下语言与系�
 - **[OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD)**：**弱到强的分层覆盖与稀疏组合**。`compose` 多层合成与 `sparse-over` 稀疏覆盖提取，让基础层、平台层、环境层和临时覆盖层可独立维护和回放。
 - **[Rust](https://github.com/rust-lang/rust)**：**`#[...]` 前置属性语法与严格诊断码**。用 `#[...]` 作为统一的元信息挂载入口（如 `#[ReadOnly, Unique]`、`#[Align(16)]`），并配合明确错误码（如 `E0133`、`E0135`）避免挂载归属歧义。
 - **[TypeScript](https://github.com/microsoft/TypeScript)**：**结构化类型约束与 LSP 体验**。围绕类型检查、精确错误路径与内置 LSP（补全、跳转、悬浮、诊断、增量重扫）构建一致的编辑反馈。
-- **[LLVM](https://github.com/llvm/llvm-project)**：**分层 IR 降维与 Provenance 溯源**。织机层（Ariadne's Loom）将高层抽象节点展开降维为底层节点图与 lowered IR，并在转换过程中保留回到源码的引线（Provenance），供后端按需映射。
+- **[LLVM](https://github.com/llvm/llvm-project)**：**分层 IR 降维与 Provenance 溯源**。**Loom（织机）**将高层抽象节点展开降维为底层节点图与 lowered IR，并在转换过程中保留回到源码的 **Thread（引线）**，供后端按需映射。
 - **[Unreal Engine Iris / `FRepLayout`](https://dev.epicgames.com/documentation/en-us/unreal-engine/iris-replication-system-in-unreal-engine)**：**运行时增量差分与调度**（仅参考公开文档思路，不含 UE 源码）。`vsl_bind` 借鉴了位图 `ChangeMask`、密集槽位调度、子对象整块跳过（`SubObjectSpan`）、休眠退避、优先级累积与元素级增量列表（`KeyedListTracker`）。
 
 ## 目前的状态

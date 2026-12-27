@@ -54,11 +54,11 @@
 
 ---
 
-## 织机（Ariadne's Loom）与引线溯源
+## Loom（织机）与引线溯源
 
-![Ariadne's Loom 声明式降维与引线溯源](/assets/ext-rule-pipeline.png)
+![Loom 声明式降维与引线溯源](/assets/ext-rule-pipeline.png)
 
-> 把高层声明编织成确定性 IR，并留下一根 **Ariadne's Thread**（原始 `Span` 与 `RuleId`），让报错始终能沿线回到作者 `.vsl` 行号。
+> 把高层声明编织成确定性 IR，并留下一根 **Thread**（原始 `Span` 与 `RuleId`），让报错始终能沿线回到作者 `.vsl` 行号。
 
 ---
 
