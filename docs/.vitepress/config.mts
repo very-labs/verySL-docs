@@ -25,7 +25,8 @@ export default defineConfig({
           { text: '为什么需要 verySL', link: '/guide/getting-started' },
           { text: '语言导览', link: '/guide/language-tour' },
           { text: '元信息与约束', link: '/guide/metadata-and-schema' },
-          { text: '外部数据引用与 CLI', link: '/guide/dataref-and-cli' }
+          { text: '外部数据引用与 CLI', link: '/guide/dataref-and-cli' },
+          { text: '扩展机制详解（以 UE 为例）', link: '/guide/extensions' }
         ]
       },
       {

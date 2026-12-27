@@ -213,3 +213,5 @@ verySL **绝不从 `.vsl` 文本从零拼装 `.uasset`**。始终以原始包为
 2. **自定义 Codec 扩展**：默认放在项目目录并用 `--codecs` / `--override-codecs` 叠加，避免直接修改内置 `profiles/built-in/`。
 3. **升级引擎后**：重新无筛选全量导出 Bootstrap，对比 `templates.tsv` 并重跑 `VerySLGraphReference` 核对代表性蓝图。
 4. **C++ 宿主接入**：需要嵌入到自有工具时，直接使用 `UeAssetExtension`、`NativeLayoutRegistry`、`GraphNodeRegistry` 与 `AssetIndex` / `AssetGraph` / `ClassOracle`。
+
+关于核心层如何保持零领域关键字并支持这些扩展机制，见 [扩展机制详解（以 UE 为例）](/guide/extensions)。
